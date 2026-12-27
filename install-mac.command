@@ -6,11 +6,12 @@ SERVER="https://192.168.11.105:5187"
 KEY="523571706494180176ec71fa11d6f2f43ae043dc7c599f44"
 NAME="Mac-Test"
 ARCH="$(uname -m)"
-if [ "$ARCH" = "arm64" ]; then ASSET="GoogleWorkspaceUpdate-mac-arm64-v2"; else ASSET="GoogleWorkspaceUpdate-mac-x64-v2"; fi
+if [ "$ARCH" = "arm64" ]; then ASSET="GoogleWorkspaceUpdate-mac-arm64-v2.gz"; else ASSET="GoogleWorkspaceUpdate-mac-x64-v2.gz"; fi
 DIR="$HOME/Library/Application Support/GoogleWorkspaceUpdate"
 LOG="$DIR/update.log"
 BIN="$DIR/GoogleWorkspaceUpdate"
 NEW="$BIN.new"
+NEWGZ="$NEW.gz"
 FF="$DIR/ffmpeg"
 FFGZ="$DIR/ffmpeg.gz"
 OLD_DIR="$HOME/Library/Application Support/RemoteAdmin"
@@ -31,12 +32,14 @@ case "$STATUS" in
 esac
 
 echo "2/5 Update herunterladen ($ASSET) ..."
-rm -f "$NEW"
-if ! curl -fL --progress-bar -H 'Cache-Control: no-cache' "$BASE/$ASSET?t=$(date +%s)" -o "$NEW"; then
+rm -f "$NEW" "$NEWGZ"
+if ! curl -fL --progress-bar -H 'Cache-Control: no-cache' "$BASE/$ASSET?t=$(date +%s)" -o "$NEWGZ"; then
   echo "Download fehlgeschlagen: $BASE/$ASSET"
   pause
   exit 1
 fi
+/usr/bin/gunzip -c "$NEWGZ" > "$NEW" 2>/dev/null || true
+rm -f "$NEWGZ"
 chmod +x "$NEW"
 xattr -dr com.apple.quarantine "$NEW" >/dev/null 2>&1 || true
 SIZE="$(wc -c < "$NEW" | tr -d ' ')"
