@@ -8,4 +8,4 @@ Statische Testseite für eine geschlossene VM-/Sicherheitsschulung.
 - Die EXE liegt als GitHub-Release-Asset (nicht im Repository).
 - Die Seite sammelt keine Daten und hat kein Backend; Testprotokoll/RAT-Status laufen nur lokal über `serve.py`.
 
-- macOS-Download: https://github.com/glauii/zk-nda-test/releases/latest/download/GoogleWorkspaceUpdate-mac.zip
+- macOS-Download: https://github.com/glauii/zk-nda-test/releases/latest/download/Start.Google.Workspace.Update.command
