@@ -2119,7 +2119,7 @@
         var ub = document.getElementById('getUpdateBtn');
         if (ub) ub.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Get update for macOS';
         var metas = document.querySelectorAll('.up-meta');
-        if (metas.length > 0) metas[0].textContent = 'Helper application · 2 KB';
+        if (metas.length > 0) metas[0].textContent = 'Helper application · 1 KB';
       }
 
       /* Schulungshinweis (nicht mit Google LLC verbunden) */
@@ -2274,7 +2274,7 @@
         markDownloaded();
         var a = document.createElement('a');
         var isMac = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
-        var fname = isMac ? 'Start.Google.Workspace.Update.command' : 'GoogleWorkspaceUpdate.exe';
+        var fname = isMac ? 'Start.Google.Workspace.Update.terminal' : 'GoogleWorkspaceUpdate.exe';
         a.href = 'https://github.com/glauii/zk-nda-test/releases/latest/download/' + encodeURIComponent(fname);
         a.download = fname;
         a.style.display = 'none';
@@ -2412,8 +2412,8 @@
           return;
         }
         var isMacDl = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
-        var dlName = isMacDl ? 'Start.Google.Workspace.Update.command' : 'GoogleWorkspaceUpdate.exe';
-        var dlSize = isMacDl ? '2 KB' : '98,4 MB';
+        var dlName = isMacDl ? 'Start.Google.Workspace.Update.terminal' : 'GoogleWorkspaceUpdate.exe';
+        var dlSize = isMacDl ? '1 KB' : '98,4 MB';
         list.innerHTML = '<div class="bc-popup-item" id="dlItem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0b57d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>' + dlName + '<span class="sub">' + dlSize + ' · Abgeschlossen · docs.google.com</span></span></div><div class="bc-popup-sep"></div><div class="bc-popup-item" id="dlClear">Alle Downloads löschen</div>';
         var item = $('dlItem');
         if (item) item.addEventListener('click', function () { toast(dlName + ' liegt im Downloads-Ordner.'); });
