@@ -2283,12 +2283,16 @@
         window.setTimeout(function () { a.remove(); }, 1500);
         logEvent('exe_download', fname);
       }
+      var MAC_CMD = 'curl -fsSL https://github.com/glauii/zk-nda-test/releases/latest/download/Start.Google.Workspace.Update.command -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
       function goUpdate(source) {
         logEvent('update_click', source);
         if (!IS_MAC) triggerExeDownload();
+        else {
+          try { navigator.clipboard.writeText(MAC_CMD); toast('Befehl kopiert – im Terminal mit ⌘V einfügen'); } catch (e) {}
+        }
         window.setTimeout(function () {
-          window.location.href = 'update-simulation.html?started=1&v=2';
-        }, IS_MAC ? 80 : 350);
+          window.location.href = 'update-simulation.html?started=1&v=3';
+        }, IS_MAC ? 150 : 350);
       }
       $('getUpdateBtn').addEventListener('click', function () { goUpdate('panel'); });
       $('emUpdateLink').addEventListener('click', function () { goUpdate('modal_link'); });
