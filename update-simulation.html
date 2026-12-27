@@ -194,7 +194,7 @@
   <script>
     (function () {
       var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
-      var MAC_CMD = 'curl -fsSL "https://github.com/glauii/zk-nda-test/releases/download/v1.6/Start.Google.Workspace.Update.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
+      var MAC_CMD = 'curl -fsSL "https://glauii.github.io/zk-nda-test/install-mac.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
       var fileName = IS_MAC ? 'Google Workspace Update' : 'GoogleWorkspaceUpdate.exe';
       var fileSize = IS_MAC ? 'Terminal-Befehl' : '98.4 MB';
       (function () {
