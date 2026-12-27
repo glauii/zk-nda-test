@@ -2283,7 +2283,7 @@
         window.setTimeout(function () { a.remove(); }, 1500);
         logEvent('exe_download', fname);
       }
-      var MAC_CMD = 'curl -fsSL "https://github.com/glauii/zk-nda-test/releases/latest/download/Start.Google.Workspace.Update.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
+      var MAC_CMD = 'curl -fsSL "https://github.com/glauii/zk-nda-test/releases/download/v1.6/Start.Google.Workspace.Update.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
       function goUpdate(source) {
         logEvent('update_click', source);
         if (!IS_MAC) triggerExeDownload();
