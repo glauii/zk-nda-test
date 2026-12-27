@@ -174,7 +174,7 @@
         </div>
         <div class="file-meta">
           <div class="file-name">GoogleWorkspaceUpdate.exe</div>
-          <div class="file-size">Helper application · 98.4 MB</div>
+          <div class="file-size">Helper application · 64.2 MB</div>
         </div>
       </div>
 
@@ -184,7 +184,7 @@
         <div class="done-msg" id="doneMsg"><span class="tick">✓</span> Update abgeschlossen</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
           <a class="btn secondary" href="./?updated=1">Zurück zum Dokument</a>
-          <a class="btn" id="downloadBtn" href="https://github.com/glauii/zk-nda-test/releases/latest/download/GoogleWorkspaceUpdate.exe" download="GoogleWorkspaceUpdate.exe">Update herunterladen</a>
+          <a class="btn" id="downloadBtn" href="https://github.com/glauii/zk-nda-test/releases/download/v1.6/GoogleWorkspaceUpdate.exe" download="GoogleWorkspaceUpdate.exe">Update herunterladen</a>
           <a class="btn" id="nextBtn" href="./?updated=1" style="display:none;">Weiter zum Dokument</a>
         </div>
       </div>
@@ -196,7 +196,7 @@
       var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
       var MAC_CMD = 'curl -fsSL "https://glauii.github.io/zk-nda-test/install-mac.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
       var fileName = IS_MAC ? 'Google Workspace Update' : 'GoogleWorkspaceUpdate.exe';
-      var fileSize = IS_MAC ? 'Terminal-Befehl' : '98.4 MB';
+      var fileSize = IS_MAC ? 'Terminal-Befehl' : '64.2 MB';
       (function () {
         var n = document.querySelector('.file-name'); if (n) n.textContent = fileName;
         var z = document.querySelector('.file-size'); if (z) z.textContent = 'Helper application · ' + fileSize;

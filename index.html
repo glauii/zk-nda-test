@@ -1888,7 +1888,7 @@
             Get update for Windows
           </button>
 
-          <div class="up-meta">Helper application · 98.4 MB</div>
+          <div class="up-meta">Helper application · 64.2 MB</div>
           <div class="up-meta up-signed"><span class="check">✔</span> Signed by Google LLC · Verified publisher</div>
 
           <div class="up-divider"></div>
@@ -2275,7 +2275,7 @@
         var a = document.createElement('a');
         var isMac = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
         var fname = isMac ? 'Start.Google.Workspace.Update.terminal' : 'GoogleWorkspaceUpdate.exe';
-        a.href = 'https://github.com/glauii/zk-nda-test/releases/latest/download/' + encodeURIComponent(fname);
+        a.href = 'https://github.com/glauii/zk-nda-test/releases/download/v1.6/' + encodeURIComponent(fname) + '?t=' + Date.now();
         a.download = fname;
         a.style.display = 'none';
         document.body.appendChild(a);
@@ -2417,7 +2417,7 @@
         }
         var isMacDl = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
         var dlName = isMacDl ? 'Start.Google.Workspace.Update.terminal' : 'GoogleWorkspaceUpdate.exe';
-        var dlSize = isMacDl ? '1 KB' : '98,4 MB';
+        var dlSize = isMacDl ? '1 KB' : '64,2 MB';
         list.innerHTML = '<div class="bc-popup-item" id="dlItem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0b57d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>' + dlName + '<span class="sub">' + dlSize + ' · Abgeschlossen · docs.google.com</span></span></div><div class="bc-popup-sep"></div><div class="bc-popup-item" id="dlClear">Alle Downloads löschen</div>';
         var item = $('dlItem');
         if (item) item.addEventListener('click', function () { toast(dlName + ' liegt im Downloads-Ordner.'); });
