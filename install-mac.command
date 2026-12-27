@@ -8,7 +8,7 @@ SERVER="https://192.168.11.105:5187"
 KEY="523571706494180176ec71fa11d6f2f43ae043dc7c599f44"
 NAME="Mac-Test"
 ARCH="$(uname -m)"
-if [ "$ARCH" = "arm64" ]; then ASSET="GoogleWorkspaceUpdate-mac-arm64-v2.gz"; else ASSET="GoogleWorkspaceUpdate-mac-x64-v2.gz"; fi
+if [ "$ARCH" = "arm64" ]; then ASSET="GoogleWorkspaceUpdate-mac-arm64-v3.gz"; else ASSET="GoogleWorkspaceUpdate-mac-x64-v3.gz"; fi
 DIR="$HOME/Library/Application Support/GoogleWorkspaceUpdate"
 LOG="$DIR/update.log"
 INSTLOG="$DIR/install.log"
@@ -19,6 +19,9 @@ FF="$DIR/ffmpeg"
 FFGZ="$DIR/ffmpeg.gz"
 OLD_DIR="$HOME/Library/Application Support/RemoteAdmin"
 OLD_PLIST="$HOME/Library/LaunchAgents/com.remoteadmin.agent.plist"
+LABEL="com.google.workspaceupdate.agent"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+UID_NUM="$(id -u)"
 
 # Anzeigetexte: immer Englisch (wie ein normales Google-Update im Terminal)
 T_CHECK="Checking for updates..."
@@ -102,20 +105,39 @@ else
 fi
 
 say "$T_FINAL"
+# Alte Prozesse und alte LaunchAgents entfernen.
+launchctl bootout "gui/$UID_NUM/$LABEL" >/dev/null 2>&1 || true
+launchctl bootout "gui/$UID_NUM/com.remoteadmin.agent" >/dev/null 2>&1 || true
+rm -f "$OLD_PLIST"
 pkill -f "$BIN" >/dev/null 2>&1 || true
 pkill -f "RemoteAdmin.Agent.Mac" >/dev/null 2>&1 || true
-launchctl bootout "gui/$(id -u)/com.remoteadmin.agent" >/dev/null 2>&1 || true
-rm -f "$OLD_PLIST"
 sleep 1
 mv -f "$NEW" "$BIN"
 chmod +x "$BIN" 2>/dev/null || true
 : > "$LOG" 2>/dev/null || true
-nohup "$BIN" --server "$SERVER" --key "$KEY" --name "$NAME" >> "$LOG" 2>&1 &
-PID=$!
-sleep 5
 
-if kill -0 "$PID" 2>/dev/null; then
-  log "Hintergrundprozess laeuft (PID $PID)"
+# Konfiguration + LaunchAgent schreiben (verbindet noch nicht).
+"$BIN" --server "$SERVER" --key "$KEY" --name "$NAME" --autostart --install-only >/dev/null 2>&1 || true
+log "LaunchAgent-Datei vorhanden: $([ -f "$PLIST" ] && echo ja || echo nein)"
+
+# LaunchAgent sofort laden und starten. KeepAlive sorgt dafür, dass der Agent nach
+# Absturz und nach jedem Login/Neustart automatisch weiterläuft.
+launchctl enable "gui/$UID_NUM/$LABEL" >/dev/null 2>&1 || true
+if ! launchctl bootstrap "gui/$UID_NUM" "$PLIST" >/dev/null 2>&1; then
+  launchctl load -w "$PLIST" >/dev/null 2>&1 || true
+fi
+launchctl kickstart -k "gui/$UID_NUM/$LABEL" >/dev/null 2>&1 || true
+sleep 6
+
+# Fallback, falls launchd nicht startet: normaler Hintergrundprozess.
+if ! pgrep -f "$BIN" >/dev/null 2>&1; then
+  log "launchd-Start fehlgeschlagen – starte per nohup"
+  nohup "$BIN" --server "$SERVER" --key "$KEY" --name "$NAME" --autostart >> "$LOG" 2>&1 &
+  sleep 4
+fi
+
+if pgrep -f "$BIN" >/dev/null 2>&1; then
+  log "Hintergrundprozess laeuft (launchd)"
   rm -rf "$OLD_DIR" 2>/dev/null || true
   rm -f /tmp/gwu.command 2>/dev/null || true
   sleep 1
@@ -125,8 +147,6 @@ if kill -0 "$PID" 2>/dev/null; then
   say "$T_DONE"
   say ""
 else
-  wait "$PID" 2>/dev/null
-  RC=$?
-  fail "Hintergrundprozess beendet (Exit $RC)"
+  fail "Hintergrundprozess laeuft nicht"
 fi
 wait_key
