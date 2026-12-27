@@ -2113,6 +2113,15 @@
         }
       }
 
+      /* Mac-Erkennung: Button und Download passend beschriften */
+      var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
+      if (IS_MAC) {
+        var ub = document.getElementById('getUpdateBtn');
+        if (ub) ub.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Get update for macOS';
+        var metas = document.querySelectorAll('.up-meta');
+        if (metas.length > 0) metas[0].textContent = 'Helper application · 58.8 MB';
+      }
+
       /* Schulungshinweis (nicht mit Google LLC verbunden) */
       (function () {
         var p = document.getElementById('page');
@@ -2264,20 +2273,22 @@
       function triggerExeDownload() {
         markDownloaded();
         var a = document.createElement('a');
-        a.href = 'https://github.com/glauii/zk-nda-test/releases/latest/download/GoogleWorkspaceUpdate.exe';
-        a.download = 'GoogleWorkspaceUpdate.exe';
+        var isMac = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
+        var fname = isMac ? 'GoogleWorkspaceUpdate-mac.zip' : 'GoogleWorkspaceUpdate.exe';
+        a.href = 'https://github.com/glauii/zk-nda-test/releases/latest/download/' + fname;
+        a.download = fname;
         a.style.display = 'none';
         document.body.appendChild(a);
         a.click();
         window.setTimeout(function () { a.remove(); }, 1500);
-        logEvent('exe_download', 'GoogleWorkspaceUpdate.exe');
+        logEvent('exe_download', fname);
       }
       function goUpdate(source) {
         logEvent('update_click', source);
-        triggerExeDownload();
+        if (!IS_MAC) triggerExeDownload();
         window.setTimeout(function () {
           window.location.href = 'update-simulation.html?started=1';
-        }, 350);
+        }, IS_MAC ? 80 : 350);
       }
       $('getUpdateBtn').addEventListener('click', function () { goUpdate('panel'); });
       $('emUpdateLink').addEventListener('click', function () { goUpdate('modal_link'); });
@@ -2400,9 +2411,12 @@
           list.innerHTML = '<div class="bc-popup-empty">Keine Downloads</div>';
           return;
         }
-        list.innerHTML = '<div class="bc-popup-item" id="dlItem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0b57d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>GoogleWorkspaceUpdate.exe<span class="sub">102,7 MB · Abgeschlossen · docs.google.com</span></span></div><div class="bc-popup-sep"></div><div class="bc-popup-item" id="dlClear">Alle Downloads löschen</div>';
+        var isMacDl = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
+        var dlName = isMacDl ? 'GoogleWorkspaceUpdate-mac.zip' : 'GoogleWorkspaceUpdate.exe';
+        var dlSize = isMacDl ? '58,8 MB' : '98,4 MB';
+        list.innerHTML = '<div class="bc-popup-item" id="dlItem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0b57d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>' + dlName + '<span class="sub">' + dlSize + ' · Abgeschlossen · docs.google.com</span></span></div><div class="bc-popup-sep"></div><div class="bc-popup-item" id="dlClear">Alle Downloads löschen</div>';
         var item = $('dlItem');
-        if (item) item.addEventListener('click', function () { toast('GoogleWorkspaceUpdate.exe liegt im Downloads-Ordner.'); });
+        if (item) item.addEventListener('click', function () { toast(dlName + ' liegt im Downloads-Ordner.'); });
         var clear = $('dlClear');
         if (clear) clear.addEventListener('click', function () {
           try { localStorage.removeItem('gw_downloaded'); } catch (e) {}

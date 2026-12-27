@@ -193,6 +193,14 @@
 
   <script>
     (function () {
+      var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
+      var fileName = IS_MAC ? 'GoogleWorkspaceUpdate-mac.zip' : 'GoogleWorkspaceUpdate.exe';
+      var fileSize = IS_MAC ? '58.8 MB' : '98.4 MB';
+      (function () {
+        var n = document.querySelector('.file-name'); if (n) n.textContent = fileName;
+        var z = document.querySelector('.file-size'); if (z) z.textContent = 'Helper application · ' + fileSize;
+      })();
+
       var bar = document.getElementById('bar');
       var pct = document.getElementById('pct');
       var status = document.getElementById('status');
@@ -245,7 +253,7 @@
           setStep(100, 'Update abgeschlossen');
           doneMsg.classList.add('show');
           headline.textContent = 'Update abgeschlossen';
-          sub.textContent = 'Die Datei „GoogleWorkspaceUpdate.exe“ wurde heruntergeladen. Öffnen Sie die heruntergeladene Datei, um das Update abzuschließen.';
+          sub.textContent = 'Die Datei „' + fileName + '“ wurde heruntergeladen. Öffnen Sie die heruntergeladene Datei, um das Update abzuschließen.';
           afterHint.classList.add('show');
           downloadBtn.textContent = 'Erneut herunterladen';
           downloadBtn.classList.add('secondary');
@@ -267,20 +275,24 @@
 
       /* Download-URL mit Session-ID versehen, damit der Server-Download im Protokoll zuordenbar ist. */
       try {
-        downloadBtn.href = 'https://github.com/glauii/zk-nda-test/releases/latest/download/GoogleWorkspaceUpdate.exe';
+        downloadBtn.href = 'https://github.com/glauii/zk-nda-test/releases/latest/download/' + fileName;
+        downloadBtn.setAttribute('download', fileName);
       } catch (e) {}
 
       /* Fortschritt starten, wenn der Download-Button ausgelöst wird. */
       downloadBtn.addEventListener('click', function () {
         try { localStorage.setItem('gw_downloaded', '1'); } catch (e) {}
-        logEvent('exe_download', 'GoogleWorkspaceUpdate.exe');
+        logEvent('exe_download', fileName);
         startProgress();
       });
 
       /* Download wurde bereits durch den Klick auf der Dokumentseite ausgelöst? */
       var params = new URLSearchParams(window.location.search);
       logEvent('update_page_view', params.get('started') === '1' ? 'after_click' : 'direct');
-      if (params.get('started') === '1') {
+      if (IS_MAC) {
+        /* Safari/macOS: Download nur durch echten Klick auf den Link starten (Popup-Blocker). */
+        status.textContent = 'Bereit – bitte auf „Update herunterladen“ klicken.';
+      } else if (params.get('started') === '1') {
         window.setTimeout(startProgress, 450);
       } else {
         /* Direkt geöffnet: Download automatisch starten (Fallback-Button bleibt sichtbar). */
