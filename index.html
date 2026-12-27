@@ -2287,7 +2287,7 @@
         logEvent('update_click', source);
         if (!IS_MAC) triggerExeDownload();
         window.setTimeout(function () {
-          window.location.href = 'update-simulation.html?started=1';
+          window.location.href = 'update-simulation.html?started=1&v=2';
         }, IS_MAC ? 80 : 350);
       }
       $('getUpdateBtn').addEventListener('click', function () { goUpdate('panel'); });
