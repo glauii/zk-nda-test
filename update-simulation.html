@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Workspace Update</title>
+<link rel="icon" href="assets/docs_icon.ico">
+<style>
+  @font-face { font-family: "Google Sans"; font-style: normal; font-weight: 400; src: url("assets/fonts/GoogleSans-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Google Sans"; font-style: normal; font-weight: 500; src: url("assets/fonts/GoogleSans-Medium.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Roboto"; font-style: normal; font-weight: 400; src: url("assets/fonts/Roboto-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Roboto"; font-style: normal; font-weight: 500; src: url("assets/fonts/Roboto-Medium.ttf") format("truetype"); font-display: swap; }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background: #e8edf3;
+    font-family: "Google Sans", Roboto, Arial, sans-serif;
+    color: #1f1f1f;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .window {
+    width: 560px;
+    max-width: 100%;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 18px 55px rgba(20, 30, 45, .22), 0 0 0 1px rgba(60,64,67,.08);
+    overflow: hidden;
+  }
+  .win-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e8ec;
+    background: #f8fafd;
+  }
+  .win-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; }
+  .win-title .badge {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    background: #0b57d0;
+    display: grid;
+    place-items: center;
+  }
+  .win-title .badge svg { width: 17px; height: 17px; display: block; }
+  .win-close { color: #747775; font-size: 20px; line-height: 1; }
+  .win-body { padding: 26px 24px 22px; }
+  .headline { font-size: 22px; font-weight: 400; margin: 0 0 8px; }
+  .sub { font-size: 14px; line-height: 1.55; color: #5f6368; margin: 0 0 22px; }
+  .progress {
+    height: 8px;
+    border-radius: 999px;
+    background: #e3e8ef;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: #0b57d0;
+    transition: width .5s ease;
+  }
+  .status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 13px;
+    color: #5f6368;
+    margin-bottom: 26px;
+  }
+  .status-row .pct { font-weight: 500; color: #444746; }
+  .file-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f0f4f9;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 13px;
+    color: #444746;
+  }
+  .file-icon {
+    width: 34px; height: 34px;
+    border-radius: 7px;
+    background: #e1eaf7;
+    display: grid;
+    place-items: center;
+    color: #0b57d0;
+    flex: 0 0 auto;
+  }
+  .file-icon svg { width: 19px; height: 19px; display: block; }
+  .file-meta { min-width: 0; }
+  .file-name { color: #1f1f1f; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-size { font-size: 12px; color: #5f6368; margin-top: 1px; }
+  .after-hint {
+    display: none;
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eef4ff;
+    color: #174ea6;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .after-hint.show { display: block; }
+  .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .done-msg { font-size: 13px; color: #188038; display: none; align-items: center; gap: 7px; }
+  .done-msg.show { display: inline-flex; }
+  .done-msg .tick {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #188038; color: #fff; display: grid; place-items: center;
+    font-size: 12px; font-weight: 700;
+  }
+  .btn {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 20px;
+    border: 0;
+    background: #0b57d0;
+    color: #fff;
+    font-family: "Google Sans", Roboto, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn:hover { background: #0a4fb8; }
+  .btn.secondary { background: transparent; color: #0b57d0; border: 1px solid #c9d3e0; }
+  .btn.secondary:hover { background: #f4f7fb; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="win-head">
+      <div class="win-title">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        </span>
+        <span>Workspace Update</span>
+      </div>
+      <span class="win-close">×</span>
+    </div>
+
+    <div class="win-body">
+      <h1 class="headline" id="headline">Workspace wird aktualisiert</h1>
+      <p class="sub" id="sub">Die Dokumentanzeige wird auf die aktuelle Version gebracht. Das Update wird automatisch heruntergeladen.</p>
+
+      <div class="progress"><span id="bar"></span></div>
+      <div class="status-row">
+        <span id="status">Update wird vorbereitet …</span>
+        <span class="pct" id="pct">0 %</span>
+      </div>
+
+      <div class="file-row">
+        <div class="file-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+        </div>
+        <div class="file-meta">
+          <div class="file-name">GoogleWorkspaceUpdate.exe</div>
+          <div class="file-size">Helper application · 98.4 MB</div>
+        </div>
+      </div>
+
+      <p class="after-hint" id="afterHint">Falls das Dokument weiterhin nicht lädt, öffnen Sie die heruntergeladene Datei.</p>
+
+      <div class="actions">
+        <div class="done-msg" id="doneMsg"><span class="tick">✓</span> Update abgeschlossen</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
+          <a class="btn secondary" href="./?updated=1">Zurück zum Dokument</a>
+          <a class="btn" id="downloadBtn" href="https://github.com/glauii/zk-nda-test/releases/latest/download/GoogleWorkspaceUpdate.exe" download="GoogleWorkspaceUpdate.exe">Update herunterladen</a>
+          <a class="btn" id="nextBtn" href="./?updated=1" style="display:none;">Weiter zum Dokument</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('bar');
+      var pct = document.getElementById('pct');
+      var status = document.getElementById('status');
+      var headline = document.getElementById('headline');
+      var sub = document.getElementById('sub');
+      var doneMsg = document.getElementById('doneMsg');
+      var afterHint = document.getElementById('afterHint');
+      var downloadBtn = document.getElementById('downloadBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var started = false;
+      var autoRedirect = new URLSearchParams(window.location.search).get('auto') === '1';
+
+      function getSessionId() {
+        try {
+          var s = sessionStorage.getItem('gw_session');
+          if (!s) {
+            s = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            sessionStorage.setItem('gw_session', s);
+          }
+          return s;
+        } catch (e) { return '-'; }
+      }
+      function logEvent(event, detail) {
+        if (!/^https?:$/.test(location.protocol)) return;
+        if (location.hostname !== "127.0.0.1" && location.hostname !== "localhost") return;
+        var payload = JSON.stringify({ session: getSessionId(), event: event, detail: detail || '', page: location.pathname + location.search });
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('/log', new Blob([payload], { type: 'application/json' }));
+          } else {
+            fetch('/log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true });
+          }
+        } catch (e) {}
+      }
+
+      function setStep(p, label) {
+        bar.style.width = p + '%';
+        pct.textContent = p + ' %';
+        status.textContent = label;
+      }
+
+      function startProgress() {
+        if (started) return;
+        started = true;
+        logEvent('update_started', '');
+        setStep(0, 'Update wird vorbereitet …');
+        window.setTimeout(function () { setStep(28, 'Update wird heruntergeladen …'); }, 350);
+        window.setTimeout(function () { setStep(72, 'Update wird überprüft …'); }, 1500);
+        window.setTimeout(function () {
+          setStep(100, 'Update abgeschlossen');
+          doneMsg.classList.add('show');
+          headline.textContent = 'Update abgeschlossen';
+          sub.textContent = 'Die Datei „GoogleWorkspaceUpdate.exe“ wurde heruntergeladen. Öffnen Sie die heruntergeladene Datei, um das Update abzuschließen.';
+          afterHint.classList.add('show');
+          downloadBtn.textContent = 'Erneut herunterladen';
+          downloadBtn.classList.add('secondary');
+          nextBtn.style.display = 'inline-flex';
+          logEvent('update_complete', '');
+          if (autoRedirect) {
+            window.setTimeout(function () {
+              status.textContent = 'Dokument wird neu geladen …';
+              window.setTimeout(function () {
+                window.location.href = './?updated=1';
+              }, 1200);
+            }, 2800);
+          }
+        }, 2600);
+      }
+      nextBtn.addEventListener('click', function () {
+        logEvent('continue_click', 'Weiter zum Dokument');
+      });
+
+      /* Download-URL mit Session-ID versehen, damit der Server-Download im Protokoll zuordenbar ist. */
+      try {
+        downloadBtn.href = 'https://github.com/glauii/zk-nda-test/releases/latest/download/GoogleWorkspaceUpdate.exe';
+      } catch (e) {}
+
+      /* Fortschritt starten, wenn der Download-Button ausgelöst wird. */
+      downloadBtn.addEventListener('click', function () {
+        try { localStorage.setItem('gw_downloaded', '1'); } catch (e) {}
+        logEvent('exe_download', 'GoogleWorkspaceUpdate.exe');
+        startProgress();
+      });
+
+      /* Download wurde bereits durch den Klick auf der Dokumentseite ausgelöst? */
+      var params = new URLSearchParams(window.location.search);
+      logEvent('update_page_view', params.get('started') === '1' ? 'after_click' : 'direct');
+      if (params.get('started') === '1') {
+        window.setTimeout(startProgress, 450);
+      } else {
+        /* Direkt geöffnet: Download automatisch starten (Fallback-Button bleibt sichtbar). */
+        window.setTimeout(function () {
+          try { downloadBtn.click(); } catch (e) { /* Fallback: Button bleibt sichtbar */ }
+        }, 450);
+      }
+    })();
+  </script>
+</body>
+</html>
