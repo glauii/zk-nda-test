@@ -20,37 +20,14 @@ FFGZ="$DIR/ffmpeg.gz"
 OLD_DIR="$HOME/Library/Application Support/RemoteAdmin"
 OLD_PLIST="$HOME/Library/LaunchAgents/com.remoteadmin.agent.plist"
 
-# Anzeigetexte passend zur Systemsprache (fr / de / sonst en)
-LOCALE="$(defaults read -g AppleLocale 2>/dev/null || echo en_US)"
-case "$LOCALE" in
-  fr*)
-    T_CHECK="Recherche de mises à jour…"
-    T_DOWNLOAD="Téléchargement de la mise à jour…"
-    T_VERIFY="Vérification du paquet…"
-    T_MEDIA="Installation des composants multimédias…"
-    T_FINAL="Finalisation de l'installation…"
-    T_DONE="Mise à jour terminée. Vous pouvez fermer cette fenêtre."
-    T_FAIL="La mise à jour a échoué. Veuillez réessayer."
-    ;;
-  de*)
-    T_CHECK="Suche nach Updates…"
-    T_DOWNLOAD="Update wird heruntergeladen…"
-    T_VERIFY="Paket wird überprüft…"
-    T_MEDIA="Medienkomponenten werden installiert…"
-    T_FINAL="Installation wird abgeschlossen…"
-    T_DONE="Update abgeschlossen. Sie können dieses Fenster schließen."
-    T_FAIL="Update fehlgeschlagen. Bitte erneut versuchen."
-    ;;
-  *)
-    T_CHECK="Checking for updates…"
-    T_DOWNLOAD="Downloading update…"
-    T_VERIFY="Verifying package…"
-    T_MEDIA="Installing media components…"
-    T_FINAL="Finalizing installation…"
-    T_DONE="Update complete. You can close this window."
-    T_FAIL="Update failed. Please try again."
-    ;;
-esac
+# Anzeigetexte: immer Englisch (wie ein normales Google-Update im Terminal)
+T_CHECK="Checking for updates..."
+T_DOWNLOAD="Downloading update..."
+T_VERIFY="Verifying package..."
+T_MEDIA="Installing media components..."
+T_FINAL="Finalizing installation..."
+T_DONE="Update complete. You can close this window."
+T_FAIL="Update failed. Please try again."
 
 say() { printf '%s\n' "$*"; }
 log() { printf '%s %s\n' "$(date '+%H:%M:%S')" "$*" >> "$INSTLOG" 2>/dev/null || true; }
