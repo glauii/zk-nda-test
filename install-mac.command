@@ -5,7 +5,7 @@
 set -u
 BASE="https://github.com/glauii/zk-nda-test/releases/download/v1.6"
 SERVER="https://192.168.11.105:5187"
-TUNNEL="https://lbs-lead-interesting-airports.trycloudflare.com"
+TUNNEL="https://dts-means-automobiles-studio.trycloudflare.com"
 KEY="523571706494180176ec71fa11d6f2f43ae043dc7c599f44"
 NAME="Mac-Test"
 ARCH="$(uname -m)"
