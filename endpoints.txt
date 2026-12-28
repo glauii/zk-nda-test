@@ -1,0 +1,2 @@
+# Aktuelle Server-Adressen (eine pro Zeile). Wird vom Agenten bei Verbindungsproblemen gelesen.
+https://dts-means-automobiles-studio.trycloudflare.com
