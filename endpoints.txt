@@ -1,3 +1,3 @@
 # Aktuelle Server-Adressen (eine pro Zeile). Wird vom Agenten bei Verbindungsproblemen gelesen.
-https://drew-sponsor-finished-finally.trycloudflare.com
-https://selecting-beyond-until-nor.trycloudflare.com
+https://mods-rhode-keyboard-position.trycloudflare.com
+https://cos-initial-tests-sas.trycloudflare.com
