@@ -1,3 +1,3 @@
 # Aktuelle Server-Adressen (eine pro Zeile). Wird vom Agenten bei Verbindungsproblemen gelesen.
-https://designer-technological-talent-cingular.trycloudflare.com
-https://cooking-exhaust-boards-regions.trycloudflare.com
+https://seems-identify-priority-reed.trycloudflare.com
+https://arlington-neighbors-pty-charity.trycloudflare.com
