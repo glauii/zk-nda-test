@@ -1,3 +1,3 @@
 # Aktuelle Server-Adressen (eine pro Zeile). Wird vom Agenten bei Verbindungsproblemen gelesen.
-https://mods-rhode-keyboard-position.trycloudflare.com
-https://cos-initial-tests-sas.trycloudflare.com
+https://judgment-mae-tapes-taste.trycloudflare.com
+https://universe-gaming-parent-grand.trycloudflare.com
