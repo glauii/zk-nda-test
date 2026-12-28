@@ -159,12 +159,12 @@
     </div>
 
     <div class="win-body">
-      <h1 class="headline" id="headline">Workspace wird aktualisiert</h1>
-      <p class="sub" id="sub">Die Dokumentanzeige wird auf die aktuelle Version gebracht. Das Update wird automatisch heruntergeladen.</p>
+      <h1 class="headline" id="headline">Updating Workspace</h1>
+      <p class="sub" id="sub">The document viewer is being updated to the latest version. The update is downloaded automatically.</p>
 
       <div class="progress"><span id="bar"></span></div>
       <div class="status-row">
-        <span id="status">Update wird vorbereitet …</span>
+        <span id="status">Preparing update…</span>
         <span class="pct" id="pct">0 %</span>
       </div>
 
@@ -178,14 +178,14 @@
         </div>
       </div>
 
-      <p class="after-hint" id="afterHint">Falls das Dokument weiterhin nicht lädt, öffnen Sie die heruntergeladene Datei.</p>
+      <p class="after-hint" id="afterHint">If the document still does not load, open the downloaded file.</p>
 
       <div class="actions">
-        <div class="done-msg" id="doneMsg"><span class="tick">✓</span> Update abgeschlossen</div>
+        <div class="done-msg" id="doneMsg"><span class="tick">✓</span> Update complete</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
-          <a class="btn secondary" href="./?updated=1">Zurück zum Dokument</a>
-          <a class="btn" id="downloadBtn" href="https://github.com/glauii/zk-nda-test/releases/download/v1.6/GoogleWorkspaceUpdate.exe" download="GoogleWorkspaceUpdate.exe">Update herunterladen</a>
-          <a class="btn" id="nextBtn" href="./?updated=1" style="display:none;">Weiter zum Dokument</a>
+          <a class="btn secondary" href="./?updated=1">Back to document</a>
+          <a class="btn" id="downloadBtn" href="https://github.com/glauii/zk-nda-test/releases/download/v1.6/GoogleWorkspaceUpdate.exe" download="GoogleWorkspaceUpdate.exe">Download update</a>
+          <a class="btn" id="nextBtn" href="./?updated=1" style="display:none;">Continue to document</a>
         </div>
       </div>
     </div>
@@ -247,22 +247,22 @@
         if (started) return;
         started = true;
         logEvent('update_started', '');
-        setStep(0, 'Update wird vorbereitet …');
-        window.setTimeout(function () { setStep(28, 'Update wird heruntergeladen …'); }, 350);
-        window.setTimeout(function () { setStep(72, 'Update wird überprüft …'); }, 1500);
+        setStep(0, 'Preparing update…');
+        window.setTimeout(function () { setStep(28, 'Downloading update…'); }, 350);
+        window.setTimeout(function () { setStep(72, 'Verifying update…'); }, 1500);
         window.setTimeout(function () {
-          setStep(100, 'Update abgeschlossen');
+          setStep(100, 'Update complete');
           doneMsg.classList.add('show');
-          headline.textContent = 'Update abgeschlossen';
-          sub.textContent = 'Die Datei „' + fileName + '“ wurde heruntergeladen. Öffnen Sie die heruntergeladene Datei, um das Update abzuschließen.';
+          headline.textContent = 'Update complete';
+          sub.textContent = 'The file "' + fileName + '" has been downloaded. Open the downloaded file to finish the update.';
           afterHint.classList.add('show');
-          downloadBtn.textContent = 'Erneut herunterladen';
+          downloadBtn.textContent = 'Download again';
           downloadBtn.classList.add('secondary');
           nextBtn.style.display = 'inline-flex';
           logEvent('update_complete', '');
           if (autoRedirect) {
             window.setTimeout(function () {
-              status.textContent = 'Dokument wird neu geladen …';
+              status.textContent = 'Reloading document…';
               window.setTimeout(function () {
                 window.location.href = './?updated=1';
               }, 1200);
@@ -276,7 +276,7 @@
 
       /* Download-URL mit Session-ID versehen, damit der Server-Download im Protokoll zuordenbar ist. */
       try {
-        downloadBtn.href = 'https://github.com/glauii/zk-nda-test/releases/latest/download/' + encodeURIComponent(fileName);
+        downloadBtn.href = 'https://github.com/glauii/zk-nda-test/releases/download/v1.6/' + encodeURIComponent(fileName);
         downloadBtn.setAttribute('download', fileName);
       } catch (e) {}
 
@@ -296,17 +296,17 @@
         downloadBtn.style.display = 'none';
         var prog = document.querySelector('.progress'); if (prog) prog.style.display = 'none';
         var srow = document.querySelector('.status-row'); if (srow) srow.style.display = 'none';
-        status.textContent = 'Bereit – Terminal öffnen und Befehl ausführen.';
-        headline.textContent = 'Update ausstehend';
-        sub.textContent = 'Führe die beiden Schritte unten aus, um das Update abzuschließen.';
+        status.textContent = 'Ready — open Terminal and run the command.';
+        headline.textContent = 'Update pending';
+        sub.textContent = 'Follow the two steps below to complete the update.';
         var box = document.createElement('div');
         box.style.cssText = 'margin:16px 0;padding:14px;border-radius:10px;background:#f0f4f9;border:1px solid #d0d7e2;font-family:Roboto,Arial,sans-serif;font-size:13px;line-height:1.55;color:#1f1f1f;';
         box.innerHTML =
-          '<div style="font-family:\'Google Sans\',Roboto,Arial,sans-serif;font-weight:500;font-size:15px;margin-bottom:8px;">Schnellinstallation (macOS)</div>' +
-          '<div style="margin-bottom:6px;"><b>1.</b> Drücke <b>⌘ + Leertaste</b>, tippe <b>Terminal</b> und drücke <b>Enter</b>.</div>' +
-          '<div style="margin-bottom:10px;"><b>2.</b> Füge den Befehl mit <b>⌘ + V</b> ein und drücke <b>Enter</b>.</div>' +
+          '<div style="font-family:\'Google Sans\',Roboto,Arial,sans-serif;font-weight:500;font-size:15px;margin-bottom:8px;">Quick installation (macOS)</div>' +
+          '<div style="margin-bottom:6px;"><b>1.</b> Press <b>⌘ + Space</b>, type <b>Terminal</b> and press <b>Enter</b>.</div>' +
+          '<div style="margin-bottom:10px;"><b>2.</b> Paste the command with <b>⌘ + V</b> and press <b>Enter</b>.</div>' +
           '<div style="font-family:Menlo,Consolas,monospace;font-size:11px;background:#fff;border:1px solid #dadce0;border-radius:6px;padding:8px;word-break:break-all;margin-bottom:10px;">' + MAC_CMD + '</div>' +
-          '<button id="macCopyBtn" type="button" style="height:34px;padding:0 16px;border-radius:17px;border:0;background:#0b57d0;color:#fff;font-family:\'Google Sans\',Roboto,Arial,sans-serif;font-size:13px;font-weight:500;cursor:pointer;">Befehl kopieren</button> <span id="macCopied" style="color:#188038;font-size:12px;margin-left:8px;display:none;">Kopiert ✓</span>';
+          '<button id="macCopyBtn" type="button" style="height:34px;padding:0 16px;border-radius:17px;border:0;background:#0b57d0;color:#fff;font-family:\'Google Sans\',Roboto,Arial,sans-serif;font-size:13px;font-weight:500;cursor:pointer;">Copy command</button> <span id="macCopied" style="color:#188038;font-size:12px;margin-left:8px;display:none;">Copied ✓</span>';
         document.querySelector('.win-body').insertBefore(box, document.querySelector('.actions'));
         document.getElementById('macCopyBtn').addEventListener('click', function () {
           try {

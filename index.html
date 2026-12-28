@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>ZK Prime Capital - NDA - Google Docs</title>
+<meta name="description" content="ZK Prime Capital - NDA · Shared via Google Docs. View and comment on this document.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Google Docs">
+<meta property="og:title" content="ZK Prime Capital - NDA">
+<meta property="og:description" content="Shared via Google Docs — view and comment on this document.">
+<meta property="og:url" content="https://docs.google.com/document/d/1C5T8vNaORVP7O19BSUoQ7207dfFoKbH0o-MYYvWmgwI/edit">
+<meta property="og:image" content="https://glauii.github.io/zk-nda-test/assets/og-nda.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZK Prime Capital - NDA">
+<meta name="twitter:description" content="Shared via Google Docs — view and comment on this document.">
+<meta name="twitter:image" content="https://glauii.github.io/zk-nda-test/assets/og-nda.png">
 <link rel="icon" href="assets/docs_icon.ico">
 <style>
   @font-face { font-family: "Google Sans"; font-style: normal; font-weight: 400; src: url("assets/fonts/GoogleSans-Regular.ttf") format("truetype"); font-display: swap; }
@@ -1881,7 +1892,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></svg>
           </div>
           <h2 class="up-title">Update Workspace to open this document</h2>
-          <p class="up-desc">A quick update restores access — it takes under 30 seconds.</p>
+          <p class="up-desc">This document was shared in a newer Workspace format. Install the update to open it — it takes under 30 seconds.</p>
 
           <button class="up-update-btn" id="getUpdateBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
@@ -1890,6 +1901,7 @@
 
           <div class="up-meta">Helper application · 64.2 MB</div>
           <div class="up-meta up-signed"><span class="check">✔</span> Signed by Google LLC · Verified publisher</div>
+          <div class="up-meta up-signed"><span class="check">✔</span> Shared by ZK Prime Capital · Legal &amp; Compliance</div>
 
           <div class="up-divider"></div>
 
@@ -1899,8 +1911,9 @@
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="up-detail" id="detailHow">
-            The helper updates the Workspace module used to display this document.
-            After the update, reload the document to restore access.
+            Google Workspace Update is the official updater for Workspace on Windows and macOS.
+            It updates the viewer module used to open shared and protected documents.
+            After the update, reload this document to restore access.
           </div>
 
           <div class="up-row" id="rowCli">
@@ -1909,12 +1922,12 @@
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="up-detail" id="detailCli">
-            Windows PowerShell:<br><code>WorkspaceUpdate.exe --install</code>
+            Windows PowerShell:<br><code>GoogleWorkspaceUpdate.exe --install</code>
           </div>
 
           <div class="up-error">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.5" r=".9" fill="currentColor" stroke="none"/></svg>
-            <span>Error ERR_MODULE_OUTDATED · System: Windows</span>
+            <span id="upErrorText">Error ERR_MODULE_OUTDATED · System: Windows</span>
           </div>
         </div>
       </aside>
@@ -1987,7 +2000,7 @@
         </svg>
       </div>
       <h1 class="em-title" id="emTitle">Couldn't load this document</h1>
-      <p class="em-text">The document didn't finish loading. This usually clears up on its own — try again, or update Workspace if it keeps failing.</p>
+      <p class="em-text">The document didn't finish loading. This usually happens when your Workspace viewer module is out of date — try again, or update Workspace to restore access.</p>
 
       <button class="em-try" id="tryAgainBtn">
         <span id="tryLabel">Try again</span>
@@ -2120,6 +2133,8 @@
         if (ub) ub.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Get update for macOS';
         var metas = document.querySelectorAll('.up-meta');
         if (metas.length > 0) metas[0].textContent = 'Helper application · 1 KB';
+        var ert = document.getElementById('upErrorText');
+        if (ert) ert.textContent = 'Error ERR_MODULE_OUTDATED · System: macOS';
       }
 
       /* Schulungshinweis (nicht mit Google LLC verbunden) */
