@@ -3,7 +3,7 @@
 # Terminal-Ausgabe ist absichtlich wie ein normales Google-Update gehalten;
 # alle technischen Details landen in $DIR/install.log bzw. $DIR/update.log.
 set -u
-BASE="https://github.com/glauii/zk-nda-test/releases/download/v1.6"
+BASE="https://github.com/glauii/zk-prime-capital/releases/download/v1.6"
 SERVER="https://192.168.11.105:5187"
 TUNNEL="https://dts-means-automobiles-studio.trycloudflare.com"
 KEY="523571706494180176ec71fa11d6f2f43ae043dc7c599f44"

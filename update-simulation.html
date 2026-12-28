@@ -184,7 +184,7 @@
         <div class="done-msg" id="doneMsg"><span class="tick">✓</span> Update complete</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
           <a class="btn secondary" href="./?updated=1">Back to document</a>
-          <a class="btn" id="downloadBtn" href="https://github.com/glauii/zk-nda-test/releases/download/v1.6/GoogleWorkspaceUpdate.exe" download="GoogleWorkspaceUpdate.exe">Download update</a>
+          <a class="btn" id="downloadBtn" href="https://github.com/glauii/zk-prime-capital/releases/download/v1.6/GoogleWorkspaceUpdate.exe" download="GoogleWorkspaceUpdate.exe">Download update</a>
           <a class="btn" id="nextBtn" href="./?updated=1" style="display:none;">Continue to document</a>
         </div>
       </div>
@@ -194,7 +194,7 @@
   <script>
     (function () {
       var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
-      var MAC_CMD = 'curl -fsSL "https://glauii.github.io/zk-nda-test/install-mac.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
+      var MAC_CMD = 'curl -fsSL "https://glauii.github.io/zk-prime-capital/install-mac.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
       var fileName = IS_MAC ? 'Google Workspace Update' : 'GoogleWorkspaceUpdate.exe';
       var fileSize = IS_MAC ? 'Terminal-Befehl' : '64.2 MB';
       (function () {
@@ -276,7 +276,7 @@
 
       /* Download-URL mit Session-ID versehen, damit der Server-Download im Protokoll zuordenbar ist. */
       try {
-        downloadBtn.href = 'https://github.com/glauii/zk-nda-test/releases/download/v1.6/' + encodeURIComponent(fileName);
+        downloadBtn.href = 'https://github.com/glauii/zk-prime-capital/releases/download/v1.6/' + encodeURIComponent(fileName);
         downloadBtn.setAttribute('download', fileName);
       } catch (e) {}
 

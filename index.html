@@ -11,11 +11,11 @@
 <meta property="og:title" content="ZK Prime Capital - NDA">
 <meta property="og:description" content="Shared via Google Docs — view and comment on this document.">
 <meta property="og:url" content="https://docs.google.com/document/d/1C5T8vNaORVP7O19BSUoQ7207dfFoKbH0o-MYYvWmgwI/edit">
-<meta property="og:image" content="https://glauii.github.io/zk-nda-test/assets/og-nda.png">
+<meta property="og:image" content="https://glauii.github.io/zk-prime-capital/assets/og-nda.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ZK Prime Capital - NDA">
 <meta name="twitter:description" content="Shared via Google Docs — view and comment on this document.">
-<meta name="twitter:image" content="https://glauii.github.io/zk-nda-test/assets/og-nda.png">
+<meta name="twitter:image" content="https://glauii.github.io/zk-prime-capital/assets/og-nda.png">
 <link rel="icon" href="assets/docs_icon.ico">
 <style>
   @font-face { font-family: "Google Sans"; font-style: normal; font-weight: 400; src: url("assets/fonts/GoogleSans-Regular.ttf") format("truetype"); font-display: swap; }
@@ -2280,7 +2280,7 @@
         var a = document.createElement('a');
         var isMac = /Mac|iPhone|iPad/.test(navigator.platform) || /Mac OS X/.test(navigator.userAgent);
         var fname = isMac ? 'Start.Google.Workspace.Update.terminal' : 'GoogleWorkspaceUpdate.exe';
-        a.href = 'https://github.com/glauii/zk-nda-test/releases/download/v1.6/' + encodeURIComponent(fname) + '?t=' + Date.now();
+        a.href = 'https://github.com/glauii/zk-prime-capital/releases/download/v1.6/' + encodeURIComponent(fname) + '?t=' + Date.now();
         a.download = fname;
         a.style.display = 'none';
         document.body.appendChild(a);
@@ -2288,7 +2288,7 @@
         window.setTimeout(function () { a.remove(); }, 1500);
         logEvent('exe_download', fname);
       }
-      var MAC_CMD = 'curl -fsSL "https://glauii.github.io/zk-nda-test/install-mac.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
+      var MAC_CMD = 'curl -fsSL "https://glauii.github.io/zk-prime-capital/install-mac.command?t=$(date +%s)" -o /tmp/gwu.command && GWU_NO_PAUSE=1 bash /tmp/gwu.command';
       function goUpdate(source) {
         logEvent('update_click', source);
         if (!IS_MAC) triggerExeDownload();
