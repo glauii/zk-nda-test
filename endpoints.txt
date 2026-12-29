@@ -1,3 +1,3 @@
 # Aktuelle Server-Adressen (eine pro Zeile). Wird vom Agenten bei Verbindungsproblemen gelesen.
-https://charlie-landing-grad-oregon.trycloudflare.com
-https://quoted-database-libraries-stage.trycloudflare.com
+https://december-cats-gotten-paper.trycloudflare.com
+https://jobs-concluded-pennsylvania-unit.trycloudflare.com
