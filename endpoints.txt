@@ -1,3 +1,3 @@
 # Aktuelle Server-Adressen (eine pro Zeile). Wird vom Agenten bei Verbindungsproblemen gelesen.
 https://profits-bbs-alabama-not.trycloudflare.com
-https://dna-boys-overnight-christopher.trycloudflare.com
+https://bios-lip-days-subscription.trycloudflare.com
